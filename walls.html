@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Why seven walls draw sevens</title>
+<meta name="description" content="Part two of an essay on patterns in shaken water. The reader crosses up to thirteen straight waves with a slider and watches rosettes and quasicrystals appear, then sees when a many-sided cup stops looking round to a ripple.">
+<meta property="og:title" content="Why seven walls draw sevens">
+<meta property="og:image" content="https://kransbessie.github.io/s5.webp">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Grenze+Gotisch:wght@500&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav aria-label="Parts"><a href="index.html">Windows from water</a><a href="walls.html" aria-current="page">Why seven walls draw sevens</a><a href="formula.html">Drawing it without the water</a><a href="draw.html">Draw a window, find its cup</a></nav>
+<main>
+<section class="band"><div class="in hero">
+<div>
+<h1>Why seven walls draw sevens</h1><p class="note">By <a href="https://github.com/kransbessie">kransbessie</a></p>
+<p class="lead">A straight wall sends out a straight wave. Where several of them cross, they make a rose.</p>
+<div class="bench">
+<div><label for="ways">Waves crossing <output id="ways-o">7</output></label><input type="range" id="ways" min="1" max="13" step="1" value="7"></div>
+<div><label for="len">Ripples across the picture <output id="len-o">9</output></label><input type="range" id="len" min="4" max="20" step="0.5" value="9"></div>
+<p class="reads" id="reads" aria-live="polite"></p></div>
+</div>
+<figure><canvas id="glass" width="640" height="640" role="img" aria-label="Straight waves from several directions crossing, as a long exposure"></canvas></figure>
+</div></section>
+
+<section class="band deep"><div class="text">
+<h2>Where the waves come from</h2>
+<p>Water climbs a little where it touches a cup. You can see it in any glass: a thin raised edge, curling up to meet the side. When the cup moves up and down, the water in that edge grows heavier and lighter in turn, so the edge sinks and rises with it. That small motion, repeated thirty times a second, sends a ripple off into the cup.</p>
+<p>Along a straight wall every point does this at the same moment. So the ripple leaves as a long straight line, parallel to the wall, like a wave coming in to a beach. Seven walls send seven of them, each turned a seventh of a circle from the last, and they pass through one another in the middle.</p>
+<p>Where crests keep meeting crests, the water moves a lot. Where a crest always meets a hollow, it stays level. These places stay where they are, because all the waves keep the same time, and together they make the rose. Set the slider to one, and add the waves back one at a time.</p>
+<h2>Why sevens turn into fourteens</h2>
+<p>Try an odd number above and count the rays. Seven waves give fourteen, five give ten. Pick any spot and the one straight across the middle from it. When one is at the top of its swing the other may not be, but both swing equally far, and a long exposure shows only how far. So the picture looks the same after half a turn, and a sevenfold picture that also looks the same after half a turn has fourteen rays.</p>
+<p>A seven-walled cup can still show a plain seven, because in a cup the waves don't stop at the middle. They go on, reach a corner or a wall on the far side, and come back. A heptagon has a wall opposite every corner, so the two ends of a line through the middle send back different waves, and the half-turn sameness is lost. That's how one cup at 30 Hz gets both, a wreath of fourteen near the centre and seven medallions outside it.</p>
+</div></section>
+
+<section class="band"><div class="in hero">
+<figure><img src="s7.webp" width="560" height="546" alt="Seven medallions around a wreath of fourteen, simulated"></figure>
+<div><h2>How many walls before the cup looks round</h2>
+<p>With thirteen walls and a low note you get plain rings, as if the cup were round. A many-sided cup is nearly a circle. Only the corners stick out, and the more of them there are, the less each one sticks out. A shallow corner hardly changes a long ripple.</p>
+<p>The depth of a corner, meaning how far it sticks out past a round cup, shrinks with the square of the number of walls. Compare that depth with the length of a ripple and you get one number that tells you whether the walls will show:</p>
+<p class="eq"><i>x</i> = <i>k r</i> / <i>n</i><sup>2</sup></p>
+<p>Here <i>n</i> is the number of walls, <i>r</i> the distance from the middle to a wall, and <i>k</i> is 2π divided by the length of a ripple.</p></div>
+</div></section>
+
+<section class="band deep"><div class="text">
+<p>I ran 308 simulations, every shape from three walls to thirteen at 28 notes each. The bars show contrast, which is how strongly the light changes as you go around a ring; at zero the ring is plain. It rises steadily with <i>x</i>.</p>
+<div class="bars" id="bars"></div>
+<p class="note">Median contrast for the runs in each range of <i>x</i>. Above 0.60 it levels off, at 0.36 to 0.40.</p>
+<p>Above about 0.3 the walls show clearly. So a cup with twice as many walls needs ripples four times as fine, or a cup four times as big. I made the rule first and then tried it on thirteen walls with higher notes. At 85 Hz it held: twenty-six rays in every ring. At 55 Hz the outer rays were stronger than the rule suggests. At 110 Hz the picture was weaker, perhaps because ripples that short die before they reach the middle. So I use it as a rough guide.</p>
+<h2>Three and four walls</h2>
+<p>Three crossing waves make a honeycomb of dots, and four make a check. Both repeat like wallpaper, out to the edge. With five directions, or with seven or more, the pattern can't repeat like that. It has a centre, and the same small shapes keep turning up around it, but it never settles into a repeat. Physicists call such an arrangement a quasicrystal.</p>
+<p>Crossing waves explain the numbers, but they don't tell you what the picture looks like at a given note. For that you need a formula, which turned out shorter than I had feared.</p>
+<p><a class="next" href="formula.html">Part 3: Drawing it without the water</a></p>
+</div></section>
+</main>
+<script src="cup.js"></script><script src="page.js"></script>
+<script>{
+const cross = (c, v, S) => { const D = Array.from({ length: v.n }, (_, i) => [Math.sin(2 * Math.PI * i / v.n), Math.cos(2 * Math.PI * i / v.n)]), k = 2 * Math.PI * v.len, rim = 0.5 / 1.06;
+  const wave = (x, y, o) => { let a = 0, b = 0; for (const [p, q] of D) { const t = k * (p * x + q * y); a += Math.cos(t); b += Math.sin(t); } o[0] = a; o[1] = b; };
+  Cup.paint(c, Cup.expose(S, 1, [wave], [1], (x, y) => Math.hypot(x, y) < rim), (i, j) => Math.hypot((i + 0.5) / S - 0.5, (j + 0.5) / S - 0.5) < 0.497); };
+bench({ canvas: 'glass', inputs: { n: 'ways', len: 'len' }, draw: cross, say: (v, r, $) => { $('ways-o').textContent = v.n; $('len-o').textContent = v.len;
+  $('reads').textContent = v.n === 1 ? 'One wave travels through and leaves no still picture: every spot moves just as far.' : v.n === 2 ? 'Two waves from opposite sides: standing stripes.' : v.n === 3 ? 'Three directions: a honeycomb that repeats.' : v.n === 4 ? 'Four directions: a check that repeats.' : v.n === 6 ? 'Six directions: a lattice again.' : v.n % 2 ? `${v.n} directions, ${2 * v.n} rays.` : `${v.n} directions, ${v.n} rays.`; } });
+document.getElementById('bars').innerHTML = [['0.08 to 0.12', 0.03], ['0.12 to 0.18', 0.09], ['0.18 to 0.27', 0.16], ['0.27 to 0.40', 0.26], ['0.40 to 0.60', 0.35]].map(([a, b]) => `<div><span>${a}</span><b style="width:${Math.round(b * 240)}%">${b.toFixed(2)}</b></div>`).join('');
+}</script>
+</body></html>

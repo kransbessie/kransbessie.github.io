@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Draw a window, find its cup</title>
+<meta name="description" content="Part four of an essay on patterns in shaken water. The reader paints a rose window with mirrored brush strokes and the page searches for a round cup of water that would draw it: up to three notes and the shape of its rim. A kaleidoscope drawing tool with stained glass colours, and the windows a simulation drew.">
+<meta property="og:title" content="Draw a window, find its cup">
+<meta property="og:image" content="https://kransbessie.github.io/w0.webp">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Grenze+Gotisch:wght@500&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav aria-label="Parts"><a href="index.html">Windows from water</a><a href="walls.html">Why seven walls draw sevens</a><a href="formula.html">Drawing it without the water</a><a href="draw.html" aria-current="page">Draw a window, find its cup</a></nav>
+<main>
+<section class="band"><div class="in">
+<div class="text wide"><h1>Draw a window, find its cup</h1><p class="note">By <a href="https://github.com/kransbessie">kransbessie</a></p>
+<p class="lead">Paint light on the first circle. The page looks for a cup of water that would draw it: up to three notes, and the shape to cut the rim.</p></div>
+<div class="two">
+<div><canvas id="draw" width="640" height="640" role="img" aria-label="Your window. Paint on it with a finger or the mouse; every stroke repeats around the circle"></canvas>
+<div class="picks" id="tools"><button id="glass" aria-pressed="true">Paint glass</button><button id="lead" aria-pressed="false">Paint lead</button><button id="undo">Undo</button><button id="clear">Clear</button></div></div>
+<div><canvas id="water" width="640" height="640" role="img" aria-label="The water, drawn from the formula"></canvas><p class="reads" id="reads" aria-live="polite"></p></div>
+<div class="bench">
+<div><label for="turns">Repeats around the circle <output id="turns-o">7</output></label><input type="range" id="turns" min="3" max="13" step="1" value="7"></div>
+<div><label for="brush">Brush <output id="brush-o">8 mm</output></label><input type="range" id="brush" min="2" max="16" step="1" value="8"></div>
+<div class="picks" id="presets"></div></div>
+<div id="recipe"></div>
+</div></div></section>
+
+<section class="band deep"><div class="text">
+<h2>Straight walls weren't enough</h2>
+<p>To test whether I could go from a window to a cup, I drew nine windows before I had any way to find cups for them: rings of round lights, a wheel, a compass daisy, stars. Then I let the formula try every cup from part 1 with every note.</p>
+<p>It failed. With two notes at once the best cups matched my windows at 0.10 to 0.60, where 1 is the same picture, and pictures of random blobs could be matched just as well. A chord of ten notes raised that to 0.15 to 0.75, but the matches for random blobs improved too. The trouble is that a straight wall with a level rim sends the same wave from every point, so once you have picked a cup you can only change the note.</p>
+<h2>A rim that rises and falls</h2>
+<p>Water in a brim-full cup holds on to the edge. If the edge rises and falls as it goes round, the water has to follow it, and each point of the wall sends out its own share of the wave. In the formula from part 3 the line “<i>u</i> = 1 on every wall” becomes “<i>u</i> is the height of the rim”. In part 3 the walls fixed the numbers in the sum. Now I can choose them, by shaping the rim.</p>
+<p class="eq"><i>u</i> = Σ <i>c</i><sub>j</sub> <i>J</i><sub>jn</sub>(<i>kr</i>) / <i>J</i><sub>jn</sub>(<i>kR</i>) cos <i>jnθ</i></p>
+<p>The cup is round again, <i>R</i> is its radius, and the <i>c</i><sub>j</sub> are the ups and downs of the rim: how much of a wave with 7 crests around it, how much with 14, and so on. Five to twelve numbers describe the whole edge.</p>
+</div></section>
+
+<section class="band ruby"><div class="in">
+<div class="text"><h2>Six windows drawn by simulated water</h2>
+<p>For each of the nine windows I gave the simulation the best rim and three notes, but not the drawing. Six are shown here, with the drawing on the left and the water on the right. The two worst matches are not among them.</p></div>
+<div class="duos" id="duos"></div>
+</div></section>
+
+<section class="band"><div class="text">
+<h2>How close the water comes</h2>
+<p>The simulated water matches my nine drawings at 0.53 to 0.79, and matches the formula's forecast at 0.91 to 0.98. The rims in these runs rise and fall by about a tenth of a millimetre, the thickness of a sheet of paper.</p>
+<p>I also checked whether you could tell the windows apart. I compared each picture the water made with all nine drawings, at any rotation, and the closest drawing was the right one nine times out of nine.</p>
+<p>There is a limit you'll notice when you paint. A ripple at the highest note here is about four millimetres long, in a cup seven and a half across, and nothing finer than half a ripple can be drawn. Broad lights come out well. Thin lead lines come out as wide dark paths, and small lights crowded together smear: my two windows of twenty-odd little rounds were the worst.</p>
+<h2>What could go wrong with a real rim</h2>
+<p>I haven't tried any of this with real water. The simulation takes for granted that water clings to every point of the edge, and real water may slip off a high spot or spill over a low one. The rims in my runs were also very low, and the ripples they made were only about a thousandth of a millimetre high. A real rim would have to be taller to give waves you can see, and I don't know how tall it can get before the water lets go. A printed rim will also be a little off, so I kept only rims that still worked with every height wrong by a few per cent.</p>
+<p><a class="next" href="index.html">Back to part 1, and the first cup</a></p>
+</div></section>
+</main>
+<script src="cup.js"></script><script src="finder.js"></script>
+<script>{
+const $ = id => document.getElementById(id), S = 640, C = S / 2, R = S / 2.13, pad = $('draw'), g = pad.getContext('2d', { willReadFrequently: true }), CREAM = '#f5e6b8', LEAD = '#050508';
+const FOUND = {"Seven rounds": {"notes": [37.5, 28.0, 32.0], "c": [0.1828, 0.6366, -0.2366, 0.2733, 1.0], "e": [-0.393, -0.629]}, "Five-pointed star": {"notes": [83.5, 76.0, 70.0], "c": [0.2742, -0.3223, 0.3852, -1.0, 0.8105, -0.2683, 0.6461, 0.1723, -0.2431, -0.3689, -0.1004, 0.5212], "e": [-0.056, -0.588]}, "Amiens": {"notes": [38.0, 32.0, 88.0], "c": [0.1616, 0.1811, -0.1226, -0.4123, 0.0333, -0.0228, -1.0], "e": [-0.998, -1.004]}, "Wheel of twelve": {"notes": [78.0, 72.0, 66.0], "c": [-0.1455, 0.6789, 0.0364, -0.0247, -1.0], "e": [-0.808, -1.237]}, "Compass daisy": {"notes": [87.0, 32.0, 80.0], "c": [0.782, -0.9124, 1.0, -0.3695, -0.0157, 0.2158, -0.0202, 0.07, -0.006, 0.1232, -0.2055], "e": [-0.028, -0.277]}};
+const turn = (x, y, n, off = 0) => { const r = Math.hypot(x, y), s = 2 * Math.PI / n; let t = Math.atan2(x, y) - off + s / 2; t = ((t % s) + s) % s - s / 2; return [r * Math.sin(t), r * Math.cos(t)]; };
+const disc = (x, y, n, at, size, off) => { const [u, v] = turn(x, y, n, off); return Math.hypot(u, v - at) < size; }, oval = (u, v, at, a, b) => Math.hypot(u / a, (v - at) / b) < 1;
+const lines = (x, y, n) => { const s = 1 / Math.cos(Math.PI / n), k = (n - 1) / 2, h = 0.98 * s * Math.cos(Math.PI * k / n); for (let i = 0; i < n; i++) { const a = 2 * Math.PI * (i + k / 2) / n + Math.PI / n; if (Math.abs((x * Math.sin(a) + y * Math.cos(a)) * s - h) < 0.05) return false; } return true; };
+const SHAPES = {
+  'Seven rounds': [7, (x, y) => disc(x, y, 7, 0.62, 0.17, Math.PI / 7) || Math.hypot(x, y) < 0.2],
+  'Five-pointed star': [5, (x, y) => lines(x, y, 5)],
+  'Amiens': [5, (x, y) => { const [u, v] = turn(x, y, 5, Math.PI / 5), [p, q] = turn(x, y, 15); return oval(u, v, 0.3, 0.13, 0.17) || oval(p, q, 0.76, 0.09, 0.17); }],
+  'Wheel of twelve': [12, (x, y) => { const [u, v] = turn(x, y, 12), t = Math.tan(Math.PI / 12) * 0.72, h = 0.92 * t; return (Math.abs(u) < Math.min(h, v * t) && v > 0.32 && v < 0.92 - h) || Math.hypot(u, v - 0.92 + h) < h || Math.hypot(x, y) < 0.2; }],
+  'Compass daisy': [6, (x, y) => { for (let i = 0; i < 6; i++) { const a = 2 * Math.PI * i / 6 + Math.PI / 6; if (Math.abs(Math.hypot(x - 0.85 * Math.sin(a), y - 0.85 * Math.cos(a)) - 0.85) < 0.05) return false; } return true; }] };
+const VIEWS = [['Seven rounds', 0], ['Nine rounds', 1], ['Five-pointed star', 6], ['Compass daisy', 5], ['Wheel of twelve', 2], ['Amiens, five and fifteen', 4]];
+$('duos').innerHTML = VIEWS.map(([t, i]) => `<figure><div><img src="d${i}.webp" width="360" height="360" alt="Drawing: ${t}"><img src="w${i}.webp" width="360" height="360" alt="Simulated water: ${t}"></div><figcaption>${t}</figcaption></figure>`).join('');
+$('presets').innerHTML = Object.keys(SHAPES).map(k => `<button data-shape="${k}">${k}</button>`).join('');
+
+let ink = CREAM, past = [], shape = 'Seven rounds', job = 0, wait = 0, now = null;
+const rim = () => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-in'; g.beginPath(); g.arc(C, C, R * 1.05, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over'; g.strokeStyle = '#e2d9c8'; g.lineWidth = R * 0.05; g.beginPath(); g.arc(C, C, R * 1.025, 0, 7); g.stroke(); g.restore(); };
+const blank = () => { g.fillStyle = LEAD; g.fillRect(0, 0, S, S); rim(); };
+const stamp = f => { const im = g.createImageData(S, S), p = im.data; for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const i = 4 * (y * S + x), a = f((x + 0.5 - C) / R, (y + 0.5 - C) / R) ? [245, 230, 184] : [5, 5, 8]; p[i] = a[0]; p[i + 1] = a[1]; p[i + 2] = a[2]; p[i + 3] = 255; } g.putImageData(im, 0, 0); rim(); };
+const n = () => +$('turns').value;
+const target = () => { const { r, t } = Rim.spots(n()), p = g.getImageData(0, 0, S, S).data, T = new Float64Array(Rim.M), at = (x, y) => p[4 * ((C + y * R | 0) * S + (C + x * R | 0))] > 120 ? 1 : 0; for (let i = 0; i < T.length; i++) { const x = r[i] * Math.sin(t[i]), y = r[i] * Math.cos(t[i]); let s = 0; for (const a of [-0.03, 0, 0.03]) for (const b of [-0.03, 0, 0.03]) s += Math.hypot(x + a, y + b) < 0.985 ? at(x + a, y + b) : at(x, y); T[i] = s / 9; } return T; };
+const show = (b, S) => { now = b; Rim.draw($('water'), b.n, b.notes, b.c, b.e, S); };
+const recipe = (b, tried) => {
+  const loud = Rim.loudness(b.n, b.notes, b.c, b.e), h = Array.from({ length: 721 }, (_, i) => b.c.reduce((s, c, j) => s + c * Math.cos(j * b.n * i / 720 * 2 * Math.PI), 0)), lo = Math.min(...h), hi = Math.max(...h), rows = b.notes.map((v, i) => [v, loud[i]]).sort((a, c) => c[1] - a[1]);
+  $('recipe').innerHTML = `<h3>The recipe</h3><p>Shake the cup at <b>${rows[0][0]} Hz</b>${rows.slice(1).map(([v, l]) => `, and at <b>${v} Hz</b> with ${Math.round(l * 100)}% of that strength`).join('')}.</p><svg viewBox="0 0 720 120" role="img" aria-label="The rim, unrolled"><path d="M${h.map((v, i) => i + ' ' + (100 - 88 * (v - lo) / (hi - lo || 1)).toFixed(1)).join('L')}L720 120L0 120Z" fill="#e2d9c8"/></svg><p class="note">The rim once around, unrolled, its height stretched so you can see it. ${tried ? 'This one has been through the simulation.' : 'From the formula only: not simulated, and not checked for small errors in the cutting.'}</p>`;
+};
+const verdict = (r, done) => { $('reads').textContent = (done ? '' : 'Searching. ') + `Match ${r.toFixed(2)}. ` + (r > 0.72 ? 'The main shapes are there.' : r > 0.55 ? 'You can make it out.' : r > 0.35 ? 'Only a hint of it. Try fewer, larger shapes.' : 'Water can’t draw this one, at least not with three notes.'); };
+let worker = null; try { worker = new Worker('finder.js'); worker.onmessage = m => take(m.data); worker.onerror = () => { worker = null; if (wait) search(); }; } catch { }
+const take = ({ id, b, done }) => { if (id !== job) return; const q = { ...b, n: job.n || n() }; verdict(b.r, done); if (done) { wait = 0; show(q, 640); recipe(q, false); } else if (performance.now() - (take.last || 0) > 160) { take.last = performance.now(); show(q, 240); } };
+const search = () => { const id = ++job, T = target(); wait = 1; if (T.every(v => v === T[0])) { wait = 0; $('reads').textContent = 'Paint some glass first.'; $('recipe').innerHTML = ''; return; }
+  $('reads').textContent = 'Searching.'; if (worker) worker.postMessage({ id, n: n(), T }); else setTimeout(() => take({ id, b: Rim.find(n(), T, () => { }), done: true }), 30); };
+const press = () => { for (const b of $('presets').children) b.setAttribute('aria-pressed', b.dataset.shape === shape); $('glass').setAttribute('aria-pressed', ink === CREAM); $('lead').setAttribute('aria-pressed', ink === LEAD); $('turns-o').textContent = n(); $('brush-o').textContent = $('brush').value + ' mm'; };
+const load = k => { shape = k; const [m, f] = SHAPES[k]; $('turns').value = m; stamp(f); press(); job++; const b = { ...FOUND[k], n: m }, { w } = Rim.spots(m); show(b, 640); recipe(b, true); verdict(Rim.match(b.notes.map(h => Rim.slopes(m, h, b.c.length)), target(), w, b.c, b.e), true); };
+const keep = () => { past.push([g.getImageData(0, 0, S, S), n(), shape]); if (past.length > 20) past.shift(); };
+const spot = e => { const b = pad.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * S - C, (e.clientY - b.top) / b.height * S - C]; };
+let last = null; const stroke = (a, b) => { const m = n(); g.strokeStyle = ink; g.lineCap = 'round'; g.lineWidth = $('brush').value / 37.6 * R; for (let i = 0; i < m; i++) for (const s of [1, -1]) { g.setTransform(1, 0, 0, 1, C, C); g.rotate(2 * Math.PI * i / m); g.scale(s, 1); g.beginPath(); g.moveTo(...a); g.lineTo(b[0] + 0.01, b[1]); g.stroke(); } g.setTransform(1, 0, 0, 1, 0, 0); rim(); };
+pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); keep(); shape = ''; press(); job++; last = spot(e); stroke(last, last); });
+pad.addEventListener('pointermove', e => { if (!last) return; const p = spot(e); stroke(last, p); last = p; });
+for (const k of ['pointerup', 'pointercancel']) pad.addEventListener(k, () => { if (last) { last = null; search(); } });
+$('glass').addEventListener('click', () => { ink = CREAM; press(); }); $('lead').addEventListener('click', () => { ink = LEAD; press(); });
+$('clear').addEventListener('click', () => { keep(); shape = ''; blank(); press(); search(); });
+$('undo').addEventListener('click', () => { const p = past.pop(); if (!p) return; g.putImageData(p[0], 0, 0); $('turns').value = p[1]; shape = p[2]; press(); if (shape) load(shape); else search(); });
+$('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { keep(); load(b.dataset.shape); } });
+$('brush').addEventListener('input', press);
+$('turns').addEventListener('input', () => {                          // copy one slice of the drawing around the new number of times
+  const m = n(), p = g.getImageData(0, 0, S, S).data, old = turns; if (m === old) return; keep(); past[past.length - 1][1] = old; turns = m; shape = '';
+  stamp((x, y) => { const s = 2 * Math.PI / m, r = Math.hypot(x, y), t = Math.abs(((Math.atan2(x, y) % s) + s + s / 2) % s - s / 2) * m / old; if (r > 0.98) return false; return p[4 * ((C + r * Math.cos(t) * R | 0) * S + (C + r * Math.sin(t) * R | 0))] > 120; }); press(); clearTimeout(turnWait); turnWait = setTimeout(search, 200); });
+let turns = 7, turnWait = 0;
+$('presets').addEventListener('click', () => { turns = n(); }); $('undo').addEventListener('click', () => { turns = n(); });
+load('Seven rounds');
+}</script>
+</body></html>

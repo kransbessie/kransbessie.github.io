@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Drawing it without the water</title>
+<meta name="description" content="Part three of an essay on patterns in shaken water: the mathematics. A Bessel function sum with a few numbers draws each cup live in the browser, compared with a full simulation, with sliders for terms, walls and two notes.">
+<meta property="og:title" content="Drawing it without the water">
+<meta property="og:image" content="https://kransbessie.github.io/s13.webp">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Grenze+Gotisch:wght@500&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav aria-label="Parts"><a href="index.html">Windows from water</a><a href="walls.html">Why seven walls draw sevens</a><a href="formula.html" aria-current="page">Drawing it without the water</a><a href="draw.html">Draw a window, find its cup</a></nav>
+<main>
+<section class="band"><div class="in hero">
+<figure><canvas id="glass" width="640" height="640" role="img" aria-label="The seven-walled cup at 30 Hz, built from a chosen number of terms"></canvas></figure>
+<div>
+<h1>Drawing it without the water</h1><p class="note">By <a href="https://github.com/kransbessie">kransbessie</a></p>
+<p class="lead">My simulation took thousands of small steps to draw the seven-walled window. A formula can draw it from five numbers. Add them one at a time.</p>
+<div class="bench">
+<div><label for="dials">Numbers used <output id="dials-o">5</output></label><input type="range" id="dials" min="1" max="8" step="1" value="5"></div>
+<p class="reads" id="reads" aria-live="polite"></p></div>
+</div></div></section>
+
+<section class="band deep"><div class="text">
+<h2>Every spot swings at the note</h2>
+<p>Shake a cup gently and wait a few seconds. Every spot on the surface ends up swinging at the note you play, each with its own size and its own delay. In the simulation, 99.98% of the motion is at the note itself after twelve seconds. So there is no need to follow the water through time. A size and a delay are enough for each spot, and the two can be packed into one complex number, <i>u</i>.</p>
+<h2>From note to ripple</h2>
+<p>A note fixes the length of its ripples. Gravity pulls long waves flat and surface tension pulls short ones flat. Together they set how fast a ripple of a given length swings:</p>
+<p class="eq"><i>ω</i><sup>2</sup> = (<i>g k</i> + <i>σ k</i><sup>3</sup>/<i>ρ</i>) tanh <i>k d</i></p>
+<p>Here <i>ω</i> is 2π times the note, <i>g</i> gravity, <i>σ</i> the surface tension, <i>ρ</i> the density, <i>d</i> the depth, and <i>k</i> is 2π over the ripple's length. At 30 Hz the ripples come out 8.6 mm long, at 85 Hz 4.0 mm. Friction makes a wave fade a little as it travels, which I put in by giving <i>k</i> a small imaginary part.</p>
+<h2>The equation for the shape</h2>
+<p>With time taken out, what's left is a condition on the shape. Wherever the water stands above its level it must curve down in proportion to its height. Along the walls, the raised edge sets the height:</p>
+<p class="eq">∇<sup>2</sup><i>u</i> + <i>k</i><sup>2</sup><i>u</i> = 0 inside, &nbsp; <i>u</i> = 1 on every wall</p>
+<p>The first half is Helmholtz's equation, which also describes the air in an organ pipe and the skin of a drum. The sevens come from the second half, because the cup has seven walls.</p>
+</div></section>
+
+<section class="band"><div class="in hero">
+<div><h2>Three walls can be solved by hand</h2>
+<p>For a triangle you can guess the answer. Let <i>p</i><sub>1</sub>, <i>p</i><sub>2</sub>, <i>p</i><sub>3</sub> be the distances from a spot to the three walls. In an equilateral triangle they always add up to its height <i>H</i>. Now try one plain wave for each wall:</p>
+<p class="eq"><i>u</i> = [ <i>s</i>(<i>p</i><sub>1</sub>) + <i>s</i>(<i>p</i><sub>2</sub>) + <i>s</i>(<i>p</i><sub>3</sub>) ] / <i>s</i>(0),<br><i>s</i>(<i>p</i>) = sin <i>k</i>(<i>H</i>/2 − <i>p</i>)</p>
+<p>Stand on the first wall. There <i>p</i><sub>1</sub> is zero, and the other two add up to <i>H</i>, so one is as far above <i>H</i>/2 as the other is below it. Their sines cancel, so <i>u</i> is exactly 1, as the wall requires. The picture beside this is the sum of those three sines.</p></div>
+<figure><canvas id="three" width="640" height="640" role="img" aria-label="The three-walled cup drawn from three sine waves: a lattice of dots"></canvas></figure>
+</div></section>
+
+<section class="band deep"><div class="text">
+<h2>Seven walls need five numbers</h2>
+<p>With seven walls that trick fails, so I add up several known solutions, much as an organist mixes stops. The ones that suit a pattern around a centre are Bessel's functions <i>J</i><sub>m</sub>(<i>kr</i>), each multiplied by cos <i>mθ</i>. A picture that looks the same after a seventh of a turn may use only <i>m</i> = 0, 7, 14, 21 and so on:</p>
+<p class="eq"><i>u</i> = <i>a</i><sub>0</sub><i>J</i><sub>0</sub>(<i>kr</i>) + <i>a</i><sub>1</sub><i>J</i><sub>7</sub>(<i>kr</i>) cos 7<i>θ</i> + <i>a</i><sub>2</sub><i>J</i><sub>14</sub>(<i>kr</i>) cos 14<i>θ</i> + …</p>
+<p>Each <i>a</i> is one of the numbers I need. I choose them so that <i>u</i> is as near to 1 as it can be all along the wall, which is an ordinary least-squares fit. Your browser does the fit again every time you move a slider on this page or in part 1.</p>
+<p>The list is short because <i>J</i><sub>m</sub>(<i>kr</i>) stays almost at zero until <i>kr</i> has grown to about <i>m</i>. A ripple can't fold itself into more petals than there is room for. In this cup <i>kr</i> reaches 29.6 at the corners, so the terms for 0, 7, 14, 21 and 28 matter and the one for 35 doesn't. That makes five numbers. The same count gives six for the pentagon at 25.75 Hz, and six are needed there too.</p>
+<h2>Why the rays come in multiples of seven</h2>
+<p>Light bends with the steepness of the surface, and a long exposure averages the square of it. Multiply a cos 7<i>jθ</i> by a cos 7<i>lθ</i> and you get cosines of 7(<i>j</i> + <i>l</i>)<i>θ</i> and 7(<i>j</i> − <i>l</i>)<i>θ</i>. Both are again multiples of seven. So once the water has settled, the number of rays in a seven-walled cup is a multiple of seven at every note.</p>
+<p>The same products tell you which multiple to expect. The plain rings (<i>J</i><sub>0</sub>) multiplied by the sevenfold wave give seven. The sevenfold wave multiplied by itself gives fourteen. Seven wins where rings and wave are both strong and swing in step, and fourteen wins where the rings are weak or a quarter-swing behind.</p>
+</div></section>
+
+<section class="band ruby"><div class="in">
+<div class="text"><h2>The simulated water above and the formula below</h2></div>
+<div class="wall">
+<figure><img src="s7.webp" width="560" height="546" alt="Seven walls, simulated"></figure><figure><img src="s5.webp" width="560" height="532" alt="Five walls, simulated"></figure><figure><img src="s9.webp" width="560" height="551" alt="Nine walls, simulated"></figure><figure><img src="s13.webp" width="560" height="556" alt="Thirteen walls, simulated"></figure>
+<figure><img src="f7.webp" width="470" height="458" alt="Seven walls, from the formula"><figcaption>Seven walls, 30 Hz</figcaption></figure><figure><img src="f5.webp" width="478" height="454" alt="Five walls, from the formula"><figcaption>Five, 25.75 Hz</figcaption></figure><figure><img src="f9.webp" width="462" height="454" alt="Nine walls, from the formula"><figcaption>Nine, 28.5 Hz</figcaption></figure><figure><img src="f13.webp" width="456" height="452" alt="Thirteen walls, from the formula"><figcaption>Thirteen, 85 Hz</figcaption></figure>
+</div></div></section>
+
+<section class="band"><div class="text">
+<h2>How well the formula matches</h2>
+<p>I compared the formula with the simulation spot by spot, size and delay together. The simulation divides the cup into a grid of small cells, half as wide on the fine grid as on the coarse one. A match of 1 means the same picture, up to its overall strength and timing.</p>
+<div class="scroll"><table><thead><tr><th>Runs compared</th><th>Typical</th><th>Worst</th></tr></thead><tbody>
+<tr><td>16 on the fine grid, 3 to 13 walls</td><td>0.970</td><td>0.907</td></tr>
+<tr><td>103 on the coarse grid, every third of 308</td><td>0.967</td><td>0.751</td></tr>
+<tr><td>69 notes in the seven-walled cup</td><td>0.939</td><td>0.890</td></tr>
+<tr><td>20 left to settle for 12 seconds</td><td>0.980</td><td>0.933</td></tr></tbody></table></div>
+<p>I adjusted one number by hand. The formula matches better with the walls 0.3 mm further out than they are in the simulation, which I take to be the width of the strip where the simulated water clings to the rim. I chose that number on the runs in the first row, and the other rows use it unchanged.</p>
+<p>I also used the formula to count rays. The strongest count in a ring came out right in 82% of rings on the coarse grid and 90% on the fine one, wherever the walls show at all. The misses tend to be close calls, where seven and fourteen are nearly equal.</p>
+<p>The formula covers soft shaking only. Shake harder and ripples begin to grow by themselves at half the note, as the net described in part 1 does, in shapes that this formula can't predict. The Paris window was made that way.</p>
+<p class="note">The simulation follows <a href="https://arxiv.org/pdf/patt-sol/9701009">Zhang and Viñals’ equations</a> for gentle ripples on a shaken liquid. The code is <a href="https://github.com/kransbessie/windows-from-water">on GitHub</a>.</p>
+</div></section>
+
+<section class="band deep"><div class="in hero">
+<figure><canvas id="duet" width="640" height="640" role="img" aria-label="A cup shaken with two notes at once, drawn from the formula"></canvas></figure>
+<div><h2>Two notes in a seven-walled cup</h2>
+<p>For Amiens, two notes gave me five near the middle and fifteen at the rim. With seven walls I wanted seven near the middle and fourteen at the rim. Out of all pairs of the 69 simulated notes, 22.25 with 29.75 Hz did best. After three seconds the rings count 7, 7, 14 and 14 from the middle out, on both the coarse and the fine grid. Left running for six seconds, on the coarse grid, the second ring changes to fourteen.</p>
+<div class="bench">
+<div><label for="sides">Walls <output id="sides-o">7</output></label><input type="range" id="sides" min="3" max="13" step="1" value="7"></div>
+<div><label for="low">First note <output id="low-o">22.25 Hz</output></label><input type="range" id="low" min="14" max="90" step="0.25" value="22.25"></div>
+<div><label for="high">Second note <output id="high-o">29.75 Hz</output></label><input type="range" id="high" min="14" max="90" step="0.25" value="29.75"></div>
+<div class="picks" id="duets"><button data-set='{"n":7,"a":22.25,"b":29.75}'>Seven and fourteen</button><button data-set='{"n":7,"a":14.5,"b":32}'>The formula's own pick</button><button data-set='{"n":5,"a":15.5,"b":39.5}'>Amiens</button></div></div></div>
+</div></section>
+
+<section class="band"><div class="text">
+<p>I let the formula choose a pair as well. Its first choices failed: the formula gave the right counts, but the simulated water put fourteen where seven should have been. So I searched for pairs that still work when the walls, the friction and the loudness are all a little off. That gave 14.5 and 32 Hz, with a forecast of 7, 7, 14, 14. The simulation gave 7, 7, 14, 7 on both grids, long after it had settled, so three of the four rings came out as forecast.</p>
+<h2>What I'd like to do next</h2>
+<p>Put a real cup on a real loudspeaker. A seven-sided one, each wall 35 mm long, with 15 mm of water and a soft 30 Hz. If the medallions come, the formula is good for more than my simulation. If they don't, the first thing I'll question is how water clings to a wall, because I had to guess that.</p>
+<p>The rim of my simulated cup also soaks up some of each ripple that runs into it. In a test with long ripples, 24 mm from crest to crest, they lost about half their height in the first second, far more than friction alone would take. I don't know how a real wall compares. The formula leaves this loss out and still matches the simulation, so I don't expect it to change these patterns much.</p>
+<p>I also wanted to go the other way: draw a window first, and ask which cup would make it.</p>
+<p><a class="next" href="draw.html">Part 4: Draw a window, find its cup</a></p>
+</div></section>
+</main>
+<script src="cup.js"></script><script src="page.js"></script>
+<script>{
+bench({ canvas: 'glass', inputs: { t: 'dials' }, draw: (c, v, S) => Cup.draw(c, 7, [30], null, S, v.t), say: (v, r, $) => { $('dials-o').textContent = v.t;
+  $('reads').textContent = ['Plain rings.', 'A sevenfold wave joins the rings.', 'The medallions appear. This is already a 0.99 match with the finished picture.', 'Their edges sharpen.', 'Finished.'][v.t - 1] || 'No visible change. There is no room for these terms.'; } });
+{ const r = Cup.toWall(3) + 0.0003, H = 3 * r, [k, fade] = Cup.wave(28.5), way = [0, 1, 2].map(i => [Math.sin(2 * Math.PI * i / 3), Math.cos(2 * Math.PI * i / 3)]);
+  const s = p => { const q = H / 2 - p; return [Math.sin(k * q) * Math.cosh(fade * q), Math.cos(k * q) * Math.sinh(fade * q)]; }, [c, d] = s(0), e = c * c + d * d;   // the sine of a complex number
+  const p = (x, y) => way.map(([a, b]) => r - x * a - y * b), side = 4.26 * r, S = 640, spot = i => (i + 0.5) * side / S - side / 2;
+  const u = (x, y, o) => { let a = 0, b = 0; for (const q of p(x, y)) { const [f, g] = s(q); a += f; b += g; } o[0] = (a * c + b * d) / e; o[1] = (b * c - a * d) / e; };
+  Cup.paint(document.getElementById('three'), Cup.expose(S, side, [u], [1], (x, y) => Math.min(...p(x, y)) > 0), (i, j) => Math.min(...p(spot(i), spot(j))) > -0.05 * r); }
+bench({ canvas: 'duet', inputs: { n: 'sides', a: 'low', b: 'high' }, picks: 'duets', draw: (c, v, S) => Cup.draw(c, v.n, v.a === v.b ? [v.a] : [v.a, v.b], v.n === 7 && v.a === 14.5 && v.b === 32 ? [1, 0.35] : null, S),
+  say: (v, r, $) => { $('sides-o').textContent = v.n; $('low-o').textContent = v.a + ' Hz'; $('high-o').textContent = v.b + ' Hz'; } });
+}</script>
+</body></html>

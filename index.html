@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Windows from water</title>
+<meta name="description" content="An illustrated essay in four parts on the patterns that softly shaken water should draw in cups with three to thirteen walls, and how they resemble Gothic rose windows. The first part has a live cup drawn like stained glass, with sliders for the number of walls and the note. Cymatics, Chladni and Faraday figures, on a deep blue page.">
+<meta property="og:title" content="Windows from water">
+<meta property="og:image" content="https://kransbessie.github.io/s7.webp">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Grenze+Gotisch:wght@500&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav aria-label="Parts"><a href="index.html" aria-current="page">Windows from water</a><a href="walls.html">Why seven walls draw sevens</a><a href="formula.html">Drawing it without the water</a><a href="draw.html">Draw a window, find its cup</a></nav>
+<main>
+<section class="band hero-band"><div class="in hero">
+<figure><canvas id="glass" width="640" height="640" role="img" aria-label="A softly shaken cup of water seen from above as a long exposure, drawn like stained glass"></canvas></figure>
+<div>
+<h1>Windows from water</h1><p class="note">By <a href="https://github.com/kransbessie">kransbessie</a></p>
+<p class="lead">Take a cup with seven straight walls, fill it with water, and shake it so gently that you can hardly see the surface move. Leave the camera open for a moment. This is what the water should draw.</p>
+<div class="bench">
+<div><label for="walls">Walls <output id="walls-o">7</output></label><input type="range" id="walls" min="3" max="13" step="1" value="7"></div>
+<div><label for="hz">Note <output id="hz-o">30 Hz</output></label><input type="range" id="hz" min="14" max="90" step="0.25" value="30"></div>
+<div class="picks" id="picks"><button data-set='{"n":7,"hz":30}'>Seven medallions</button><button data-set='{"n":5,"hz":25.75}'>Ten rays</button><button data-set='{"n":9,"hz":28.5}'>Nine walls</button><button data-set='{"n":13,"hz":85}'>Thirteen walls</button><button id="play">Slide the note</button></div>
+<p class="reads" id="reads" aria-live="polite">Ripples 8.6 mm long.</p>
+</div></div></div></section>
+
+<section class="band deep"><div class="text">
+<p>This started with a video of a plastic cup of water on a loudspeaker. A chord plays, and the surface of the water turns into a net of tiny squares.</p>
+<p>I wanted to know whether a simulation would make the same net without being told to. Mine includes the weight of the water, its surface tension, a little friction, and the way it sticks to the rim of the cup. No pattern is written in. When I shook it, the net appeared. One note of the chord was enough to make it. Michael Faraday <a href="https://doi.org/10.1098/rstl.1831.0018">described such nets in 1831</a>: small heaps of water in squares, each coming back at every second shake.</p>
+<p>Looking at the pictures afterwards, I thought that they looked like church windows.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<div class="text"><h2>Two notes for Notre-Dame</h2>
+<p>The west rose of Notre-Dame in Paris has twelve lights around the middle and twenty-four around the edge. In a round cup seven centimetres wide, a note at 28.25 Hz raises a broad twelve. A note at 35 Hz raises twenty-four, crowded against the rim. The picture on the right has both notes at once.</p></div>
+<div class="pair"><figure><img src="paris-stone.webp" width="560" height="560" alt="The west rose window of Notre-Dame in Paris, seen from outside: twelve lights inside, twenty-four outside"></figure><figure><img class="round" src="paris-water.webp" width="560" height="560" alt="Simulated water in a round cup: twelve red petals inside, twenty-four gold ones at the rim"></figure></div>
+<div class="text"><p class="note">Left: Notre-Dame, west rose, <a href="https://commons.wikimedia.org/wiki/File:Paris,_Notre_Dame_--_2014_--_1446.jpg">photo by Dietmar Rabich</a>, cropped, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Right: simulated water, 28.25 and 35 Hz together, exposed for 0.29 s. This cup was shaken harder than the others on this page. The mix appeared in seven of eight tries. I caught it while the ripples were still growing. Soon afterwards the simulation itself breaks down, so I can't say yet whether real water would hold the mix.</p></div>
+</div></section>
+
+<section class="band ruby"><div class="in">
+<div class="text"><h2>Fives and fifteens for Amiens</h2>
+<p>The north rose at Amiens has a five-pointed star at its heart and fifteen petals around it. That is hard for a round cup. A clean single note gives it an even number of lights, because every crest has a hollow beside it and the two keep trading places.</p>
+<p>So I gave the cup five walls. The walls make the counts multiples of five, and the notes settle which multiple shows in which ring. I tried every pair out of 42 notes and used the one that came closest to Amiens, 15.5 and 39.5 Hz.</p></div>
+<div class="pair"><figure><img src="amiens-stone.webp" width="560" height="560" alt="The north rose window of Amiens cathedral with its five-pointed star, seen from outside"></figure><figure><img src="amiens-water.webp" width="560" height="530" alt="Simulated water in a five-sided cup: five trefoil shapes around the middle and fifteenfold detail at the rim"></figure></div>
+<div class="text"><p class="note">Left: Amiens, north rose, <a href="https://commons.wikimedia.org/wiki/File:Amiens_Rose_Nord_1.jpg">photo by Vassil</a>, public domain. Right: simulated water. Counting the light around each ring gives five near the middle, then ten, then fifteen at the rim.</p></div>
+</div></section>
+
+<section class="band"><div class="text">
+<h2>Did the builders know?</h2>
+<p>I would have liked that, but I found no sign of it. In <cite>The Rose Window</cite> (2005), Painton Cowen counts the parts of more than five hundred medieval roses, and the favourites are 12, 8, 6, 16 and 4. Those are the numbers you get by stepping a compass around a circle and halving. Water doesn't favour them. Fourteen lights came up twice among 18 clean notes in my round cup, while only five of Cowen's windows have fourteen parts.</p>
+<p>I think the likeness has a simpler cause. A pattern that repeats evenly inside a round edge has to have a whole number of petals, whether a mason draws it with a compass or a ripple makes it.</p>
+<h2>The numbers a compass can't reach</h2>
+<p>With compass and straightedge you can divide a circle exactly into five, or six, or seventeen. You cannot do it for seven. Nine, eleven and thirteen are out of reach too. It was proved in the nineteenth century that no such construction exists. A mason who wanted seven had to approximate, and few did: Cowen's list has a single window in seven parts and two in thirteen.</p>
+<p>In a cup the walls do the dividing. Fold a strip of metal into seven equal sides, and the ripples should divide the whole surface into sevenths.</p>
+</div></section>
+
+<section class="band deep"><div class="in">
+<div class="text"><h2>Cups with three to thirteen walls</h2><p>All eleven cups have the same area of water, 44.5 square centimetres, about the size of a teacup. Only the walls and the note differ. Bright gold marks the places where water keeps rising and falling; the dark lines are slopes, where the light is thrown aside, like the lead between panes.</p></div>
+<div class="wall">
+<figure class="big"><img src="s7.webp" width="560" height="546" alt="Seven medallions around a wreath of fourteen"><figcaption>Seven walls, 30 Hz. Seven medallions around a wreath of fourteen.</figcaption></figure>
+<figure><img src="s3.webp" width="560" height="485" alt="A lattice of dots in a triangle"><figcaption>Three, 28.5 Hz</figcaption></figure>
+<figure><img src="s4.webp" width="560" height="560" alt="A woven check in a square"><figcaption>Four, 47.25 Hz</figcaption></figure>
+<figure><img src="s5.webp" width="560" height="532" alt="A tenfold star in a pentagon"><figcaption>Five, 25.75 Hz</figcaption></figure>
+<figure><img src="s6.webp" width="560" height="485" alt="A twelvefold flower in a hexagon"><figcaption>Six, 24.5 Hz</figcaption></figure>
+<figure><img src="s8.webp" width="560" height="560" alt="A lacework of eights in an octagon"><figcaption>Eight, 52.25 Hz</figcaption></figure>
+<figure><img src="s9.webp" width="560" height="551" alt="A ninefold flower"><figcaption>Nine, 28.5 Hz</figcaption></figure>
+<figure><img src="s10.webp" width="560" height="532" alt="Ten rays through fine rings"><figcaption>Ten, 47.25 Hz</figcaption></figure>
+<figure><img src="s11.webp" width="560" height="554" alt="Twenty-two rays"><figcaption>Eleven, 55 Hz</figcaption></figure>
+<figure><img src="s12.webp" width="560" height="560" alt="Twelve rays through fine rings"><figcaption>Twelve, 75 Hz</figcaption></figure>
+<figure><img src="s13.webp" width="560" height="556" alt="Twenty-six rays"><figcaption>Thirteen, 85 Hz</figcaption></figure>
+</div></div></section>
+
+<section class="band"><div class="text">
+<h2>I haven't tried this with real water yet</h2>
+<p>The water in these pictures is simulated. I haven't put a seven-sided cup on a loudspeaker yet, and until I do, these are predictions. The colours are mine, since water is clear. In the cups with straight walls the ripples are also faint, a hundredth of a millimetre high at most, so you would see them by the light they bend.</p>
+<p>They should be easy to produce, though. A net like the one in the video appears only above a certain loudness, and so does my rose for Notre-Dame. The patterns in the straight-walled cups appear however softly you shake, because the waves come from the walls. Fifteen millimetres of water, a slow clean note, a lamp overhead, and a shutter open for a quarter of a second would be a fair start.</p>
+<p>The cup at the top of this page is the exception: your browser drew it from a formula, without simulating any water. Parts 2 and 3 explain how. In part 4 you can draw a window yourself and let the page look for its cup.</p>
+<p><a class="next" href="walls.html">Part 2: Why seven walls draw sevens</a></p>
+</div></section>
+</main>
+<script src="cup.js"></script><script src="page.js"></script>
+<script>{
+const says = (v, r, $) => { $('walls-o').textContent = v.n; $('hz-o').textContent = v.hz + ' Hz'; const s = r[0], x = s.k * Cup.toWall(v.n) / v.n ** 2;
+  $('reads').textContent = `Ripples ${(2000 * Math.PI / s.k).toFixed(1)} mm long. ` + (x < 0.15 ? 'Too long for these corners: the water takes the cup for round. Raise the note.' : x < 0.3 ? 'The water is beginning to notice the walls.' : 'Fine enough to feel every wall.'); };
+bench({ canvas: 'glass', inputs: { n: 'walls', hz: 'hz' }, picks: 'picks', play: 'play', draw: (c, v, S) => Cup.draw(c, v.n, [v.hz], null, S), say: says });
+}</script>
+</body></html>
